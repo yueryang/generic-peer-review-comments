@@ -33,7 +33,7 @@
 
 ### 上级标题字号小于下级标题字号 / Higher-level heading font is smaller than a lower-level heading font
 
-The font size of a higher-level section title should be set larger than that of a lower-level section title. 
+The font size of a higher-level section heading should be set larger than that of a lower-level section heading. 
 
 ### 不能出现在行首的标点符号出现在了行首 / Prohibited punctuation appears at the beginning of a line
 
@@ -45,7 +45,7 @@ Please make the font family used in the author list and affiliations consistent.
 
 ### 全文字号统一难以区分上下级标题 / Uniform font size obscures the heading hierarchy
 
-All the text shares the same font size in this paper, which makes it hard to convey a superior-subordinate relationship in typesetting. The authors may need to adjust the font. For example, the authors can consider using different font sizes for the titles of sections and the titles of subsections. Using bold, italics, and regular fonts in the same font size is also acceptable to distinguish the titles of sections, the titles of subsections, and the content text. 
+All the text shares the same font size in this academic manuscript, which makes it hard to convey a superior-subordinate relationship in typesetting. The authors may need to adjust the font. For example, the authors can consider using different font sizes for the headings of sections and the headings of subsections. Using bold, italics, and regular fonts in the same font size is also acceptable to distinguish the headings of sections, the headings of subsections, and the content text. 
 
 ### 分号后未接小写字母 / Letter after a semicolon is not lowercase
 
@@ -101,11 +101,11 @@ The text should be justified (aligned to both margins) rather than left-aligned.
 
 ### 文章字体导致文章难以阅读 / Document font impairs readability
 
-The font family used in this paper seriously affects readability. Please consider changing the font family. It is recommended to use "Times New Roman" as the font family. 
+The font family used in this academic manuscript seriously affects readability. Please consider changing the font family. It is recommended to use "Times New Roman" as the font family. 
 
 ### 文章存在乱码字符 / Garbled characters in the paper
 
-There are unrecognized characters in this paper. Please double-check the paper before submission. 
+There are unrecognized characters in this academic manuscript. Please double-check the paper before submission. 
 
 ### 曲引号前后引号使用不正确 / Incorrect use of opening and closing curly quotation marks
 
@@ -151,27 +151,27 @@ The manuscript contains interspersed components. Content belonging to one compon
 
 #### 跨级跳跃 / Skipped heading levels
 
-This academic manuscript suffers from a problem with its writing style and structure, specifically that some levels are skipped. For example, some first-level headings and third-level headings directly skip over second-level headings, which is not allowed. That is to say, between the titles of Section X and Section X.Y.Z, there should be a title of Section X.Y. Subsequently, there should be an introductory paragraph between the titles of Section X and Section X.Y and between the titles of Section X.Y and Section X.Y.Z. 
+This academic manuscript suffers from a problem with its writing style and structure, specifically that some levels are skipped. For example, some first-level headings and third-level headings directly skip over second-level headings, which is not allowed. That is to say, between the headings of Section X and Section X.Y.Z, there should be a heading of Section X.Y. Subsequently, there should be an introductory paragraph between the headings of Section X and Section X.Y and between the headings of Section X.Y and Section X.Y.Z. 
 
-#### （小）节标题以冒号结尾 / Section or subsection title ends with a colon
+#### （小）节标题以冒号结尾 / Section or subsection heading ends with a colon
 
-Please remove the colons at the end of the titles of the sections and subsections. 
+Please remove the colons at the end of the headings of the sections and subsections. 
 
 #### （小）节标题序号格式不一致 / Inconsistent order number formatting in section and subsection headings
 
 There should be an order number at the beginning of each section and subsection heading. 
 
-#### （小）节标题未使用陈述语气 / Section or subsection title is not declarative
+#### （小）节标题未使用陈述语气 / Section or subsection heading is not declarative
 
-Some section and subsection titles contain interrogative, rhetorical, or hypophora tones. I suggest revising them into declarative or nominal forms. 
+Some section and subsection headings contain interrogative, rhetorical, or hypophora tones. I suggest revising them into declarative or nominal forms. 
 
 #### （小）节标题没有序号 / Section or subsection headings have no ordering
 
 There should be an order number at the beginning of each section and subsection heading. 
 
-#### （小）节标题缩进量不统一 / Inconsistent indentation of section or subsection titles
+#### （小）节标题缩进量不统一 / Inconsistent indentation of section or subsection headings
 
-The section, subsection, and subsubsection titles have inconsistent indentation counts. The simplest way to handle this issue is to remove all the indentation before these titles. Otherwise, the authors may need to make the indentation count of these titles increase, decrease, or remain constant in an arithmetic sequence as the level increases, while keeping the same indentation count for the titles at the same level. 
+The section, subsection, and subsubsection headings have inconsistent indentation counts. The simplest way to handle this issue is to remove all the indentation before these headings. Otherwise, the authors may need to make the indentation count of these headings increase, decrease, or remain constant in an arithmetic sequence as the level increases, while keeping the same indentation count for the headings at the same level. 
 
 ### 3.3 标题 / Title
 
@@ -275,7 +275,7 @@ There should be no space characters between the word "Keywords" and the colon af
 
 #### 没有关键词 / Missing keywords
 
-Please provide the keywords for this paper after the Abstract. 
+Please provide the keywords for this academic manuscript after the Abstract. 
 
 ### 3.7 引言 / Introduction
 
@@ -307,11 +307,11 @@ The Related Work section should compare the differences between the previous wor
 
 #### 上下级结构标题直接连接 / Adjacent parent and child section headings
 
-The title of the superstructure cannot be directly connected to the title of the subordinate structure. Please add an introductory paragraph between the two. 
+The heading of the superstructure cannot be directly connected to the heading of the subordinate structure. Please add an introductory paragraph between the two. 
 
 #### 存在大量的短（小）节或（小）节被用于枚举用途 / Numerous short sections or sections used for enumeration
 
-There are many short subsubsections in this paper, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make the first sentence of each subsubsection heading bold in the following paragraph. 
+There are many short subsubsections in this academic manuscript, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make the first sentence of each subsubsection heading bold in the following paragraph. 
 
 #### 存在大量短段落 / Numerous short paragraphs
 
@@ -319,7 +319,7 @@ There are many short paragraphs. Please consider merging some of them.
 
 #### 存在疑似（小）节标题的独行文字但未加粗或添加序号且此独行文字适合放在下接自然段的段首 / Standalone text resembling a section heading should begin the following paragraph
 
-There seem to be some short titles in stand-alone lines. I agree that those should not be made subsubsection titles. Meanwhile, I would like to recommend making each of them the first sentence of the following paragraph. 
+There seem to be some short headings in stand-alone lines. I agree that those should not be made subsubsection headings. Meanwhile, I would like to recommend making each of them the first sentence of the following paragraph. 
 
 #### 实验未提供数据集、数据集链接或数据描述难以复现 / Missing dataset, dataset link, or reproducible data description
 
@@ -349,7 +349,7 @@ There are no subsections in any of the body sections. Please consider dividing t
 
 This academic manuscript mainly focuses on algorithms. However, there is no time or memory complexity analysis. 
 
-#### 综述手稿只“综”不“述” / The review manuscript summarizes without critical discussion
+#### 综述手稿只“综”不“述” / The review summarizes without critical discussion
 
 A review should investigate the development of a specified topic, make comparisons between different methodologies in this field, vividly describe the current state-of-the-art methods, and propose possible future research directions. 
 
@@ -369,7 +369,7 @@ Writing limitations more than conclusions will make reviewers feel that the shor
 
 #### 结论没有展望 / Conclusion lacks future work
 
-The paper should strive for objectivity. The authors should consider analyzing the limitations of this paper and proposing some possible future research directions based on those limitations at the end of the Conclusion section. 
+The paper should strive for objectivity. The authors should consider analyzing the limitations of this academic manuscript and proposing some possible future research directions based on those limitations at the end of the Conclusion section. 
 
 ### 3.10 文后各节 / Back matter sections
 
@@ -389,9 +389,9 @@ The headings of each back matter section should not contain order numbers. Pleas
 
 It would be better to include a Data Availability section to release the datasets, algorithm implementations, and configurations to support reproducibility. One of the best ways is to publish them in a GitHub repository with a runnable GitHub workflow. 
 
-#### 涉及人体数据但未提供伦理审查声明 / Human-subject data without an ethics review statement
+#### 涉及人体数据但未提供伦理审查声明 / Human-subject data without an ethics consideration statement
 
-Please add ethical consideration statements, as this paper involves data from human subjects. The authors should attempt to obtain ethical approval from their university and submit the approved document as supplementary materials to the journal. 
+Please add ethical consideration statements, as this academic manuscript involves data from human subjects. The authors should attempt to obtain ethical approval from their university and submit the approved document as supplementary materials to the journal. 
 
 ### 3.11 参考文献 / References
 
@@ -401,7 +401,7 @@ Some non-existent references were cited. Please double-check the reference list 
 
 #### 参考文献仅涵盖近三年文献 / References cover only the most recent three years
 
-I appreciate that the authors have made a thorough investigation of the state-of-the-art research, and that all the references cited were published in the last 3 years. However, I am concerned that the authors might have left out earlier classic literature. Therefore, I recommend that the authors cite some classic literature to briefly discuss the development of the research direction of this paper. 
+I appreciate that the authors have made a thorough investigation of the state-of-the-art research, and that all the references cited were published in the last 3 years. However, I am concerned that the authors might have left out earlier classic literature. Therefore, I recommend that the authors cite some classic literature to briefly discuss the development of the research direction of this academic manuscript. 
 
 #### 参考文献列表格式不统一 / Inconsistent reference list formatting
 
@@ -409,7 +409,7 @@ The styles of the references in the reference list are not uniform. Please use o
 
 #### 参考文献未正确区分大小写或使用了全大写 / Incorrect capitalization or all-caps text in references
 
-Please check the case of the letters in the author names, paper titles, and publication names in the reference list. 
+Please check the case of the letters in the author names, paper titles, academic venues, and academic publishers in the reference list. 
 
 #### 参考文献的 DOI 不存在 / Non-existent DOIs of references
 
@@ -421,7 +421,7 @@ Please use "References" as the heading for the References.
 
 #### 参考文献过时 / Outdated references
 
-Please cite more references published in the last 3 years and conduct an up-to-date investigation. Subsequently, please update the background statements in this paper. 
+Please cite more references published in the last 3 years and conduct an up-to-date investigation. Subsequently, please update the background statements in this academic manuscript. 
 
 #### 参考文献风格序号使用的括号不是方括号 / Reference numbers do not use square brackets
 
@@ -495,7 +495,7 @@ The equations should be consistent with the context. In other words, each equati
 
 ##### 公式中的等差数列列举时未写出规律中的前两项 / First Two Terms Omitted When Listing an Arithmetic Sequence in an Equation
 
-It is recommended to change the notation to make it in the form of $1, \dots, n$ to $1, 2, \cdots, n$ in all equations. Listing the first two values before the ellipsis can make the arithmetic progression explicit and avoid any ambiguity about the step size, especially when the index starts from a value other than 1 or when the increment is not 1. Please update all the related notations in this paper. 
+It is recommended to change the notation to make it in the form of $1, \dots, n$ to $1, 2, \cdots, n$ in all equations. Listing the first two values before the ellipsis can make the arithmetic progression explicit and avoid any ambiguity about the step size, especially when the index starts from a value other than 1 or when the increment is not 1. Please update all the related notations in this academic manuscript. 
 
 ##### 公式中首次出现的变量没有被解释 / Variables Not Explained at First Appearance in an Equation
 
@@ -559,9 +559,9 @@ The figures are not clear enough. Please improve their quality and resolution. P
 
 The font families of the text (excluding code) in the figures should be changed to "Times New Roman" so that they can be aligned with the font family of the main text. 
 
-##### 图使用了一条线的箭头 / Figure Uses Single-Line Arrows
+##### 图使用了单线箭头 / Line arrows used in figures
 
-Using arrows whose body is a single line in figures is not formal in academic writing. Please use arrows whose bodies have a suitable width in the figures. 
+Using line arrows in figures is not formal in academic writing. Please use block arrows that have a suitable body width in the figures. 
 
 ##### 图太抽象 / Figure Is Too Abstract
 
@@ -641,7 +641,7 @@ The authors can consider using a three-line table to format the algorithms, wher
 
 ##### 算法文章没有伪代码 / No Pseudocode in an Algorithm Paper
 
-This academic manuscript mainly focuses on algorithms. However, there are no algorithms or pseudocode in this paper. 
+This academic manuscript mainly focuses on algorithms. However, there are no algorithms or pseudocode in this academic manuscript. 
 
 ##### 算法是截图 / Algorithm Presented as a Screenshot
 
@@ -709,19 +709,19 @@ Please provide more quantitative data.
 
 #### 国际期刊出现意义不明的中文 / Unexplained Chinese text in an international journal manuscript
 
-As this paper is submitted to an international journal, please check the Chinese characters carefully. If they are necessary, please add translations near them. 
+As this academic manuscript is submitted to an international journal, please check the Chinese characters carefully. If they are necessary, please add translations near them. 
 
 #### 国际期刊出现意义不明的其它语言 / Unexplained non-English text in an international journal manuscript
 
-There are some statements written in non-English languages. As this paper is submitted to an international journal, please check them carefully. 
+There are some statements written in non-English languages. As this academic manuscript is submitted to an international journal, please check them carefully. 
 
 #### 文章存在大量不明符号 / Numerous unexplained symbols
 
-There are too many alternative symbols used in this paper. If these symbols are written on purpose, please use superscript or subscript format to format them and explain them. 
+There are too many alternative symbols used in this academic manuscript. If these symbols are written on purpose, please use superscript or subscript format to format them and explain them. 
 
 #### 文章存在枚举 / Use of enumerations in the paper
 
-There are many enumerations in this paper, which makes the paper sound less academic. Please reduce the use of enumerations. 
+There are many enumerations in this academic manuscript, which makes the paper sound less academic. Please reduce the use of enumerations. 
 
 #### 文章存在独句成段现象 / Single-sentence paragraphs
 
@@ -729,7 +729,7 @@ Please avoid paragraphs containing only one sentence.
 
 #### 文章存在疑似 AIGC 枚举 / Suspected AIGC-generated enumerations
 
-There are many enumerations in this paper, which read like AIGC. The authors need to refine the language and presentation. Meanwhile, please avoid copying AIGC and complex symbols in academic writing. 
+There are many enumerations in this academic manuscript, which read like AIGC. The authors need to refine the language and presentation. Meanwhile, please avoid copying AIGC and complex symbols in academic writing. 
 
 #### 文章英语表达欠佳难以理解 / Poor English expression to follow
 
@@ -761,14 +761,14 @@ The abbreviations of the academic terms are not used correctly. Each academic te
 
 ### 4.1 论文审稿 / Peer-review
 
-#### 4.1.1 接受审稿邀请 / Accepting a review invitation
+#### 4.1.1 接受审稿邀请 / Accepting a peer-review invitation
 
 ```text
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-I am willing to help review the paper. 
-Please send me the review materials when you are available. 
+I am willing to help peer-review the academic manuscript. 
+Please send me the peer-review materials when you are available. 
 Best regards. 
 
 Yours sincerely, 
@@ -781,9 +781,9 @@ Yours sincerely,
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-Before I can accept your invitation and submit my review comments, the number of reviewers who have accepted the invitation or have even submitted their comments seems adequate. 
-After I logged in to the system via the link today, the system told me that the review request for this paper is no longer needed. 
-Should you have further review invitations, please do not hesitate to contact me. 
+Before I can accept your invitation and submit my peer-review comments, the number of reviewers who have accepted the invitation or have even submitted their comments seems adequate. 
+After I logged in to the system via the link today, the system told me that the peer-review request for this academic manuscript is no longer needed. 
+Should you have further peer-review invitations, please do not hesitate to contact me. 
 Looking forward to our next collaboration. 
 Best regards. 
 
@@ -797,8 +797,8 @@ Yours sincerely,
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-When I logged in to accept your invitation, the system showed the review status as closed. 
-Should you have further review invitations, please do not hesitate to contact me. 
+When I logged in to accept your invitation, the system showed the peer-review status as closed. 
+Should you have further peer-review invitations, please do not hesitate to contact me. 
 Looking forward to our next collaboration. 
 Best regards. 
 
@@ -811,9 +811,9 @@ Yours sincerely,
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-The review is finished, and the peer-review report has been submitted. 
-I am willing to review the paper again if there is a future review. 
-By the way, I would appreciate it if I could receive a review certificate. 
+The peer review is finished, and the peer-review report has been submitted. 
+I am willing to peer review the paper again if there is a future peer review. 
+By the way, I would appreciate it if I could receive a peer-review certificate. 
 Looking forward to our next collaboration. 
 Best regards. 
 
@@ -821,12 +821,12 @@ Yours sincerely,
 ..., ...
 ```
 
-#### 4.1.5 收到审稿证书 / Acknowledging receipt of a review certificate
+#### 4.1.5 告知收到同行评审证书 / Acknowledging receipt of a peer-review certificate
 
 ```text
 Dear Editors, 
 
-Thank you so much for the review certificate. 
+Thank you so much for the peer-review certificate. 
 The certificate looks nice and is well-stored. 
 Looking forward to our next collaboration. 
 Best regards. 

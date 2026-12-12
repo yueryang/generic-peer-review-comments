@@ -1,6 +1,6 @@
 # Templates
 
-This document is a child Markdown file for ``SKILL.md``. The current version is "1.0.0+20261211.230000.000000000". 
+This document is a child Markdown file for ``SKILL.md``, which requires a comment list and a recommendation when called. A string or ``null`` will be returned. 
 
 The executing AI agent should check whether the academic venue is in the academic journals and conferences listed below in order of priority. 
 If it is, go to the corresponding guideline. 
@@ -13,8 +13,9 @@ Otherwise, return ``null`` to ``SKILL.md``.
 - Academic conferences
 - Academic publishers
   - Frontiers
+  - MDPI
 
-The current version is "3.2.0+20261211.230000.000000000". 
+The current version is "3.2.0+20261212.013000.000000000". 
 
 ## A. Academic journals
 
@@ -155,14 +156,17 @@ Ensure that there is a space character after the letter ``X``. Each question occ
 
 In contrast, after ``**********************************``, there can be one or more questions under each order number. 
 Normally, answer ``N/A`` after ``Please enter here any further information that is necessary before a decision can be made: ``. 
-Ensure that there is a space character between the colon at the end of the sentence and the answer ``N/A``. 
+Ensure that there is a space character between the colon at the end of the original line and the answer ``N/A``. 
+
 Except for the questions under the order numbers 6 and 10, for each question, answer ``Yes`` or ``No`` according to the comment list. 
-Ensure that there is a space character between the question mark at the end of the sentence and the answer ``Yes`` or ``No``. 
+Ensure that there is a space character between the question mark at the end of the original line and the answer ``Yes`` or ``No``. 
+
 For the question under the order number 6, answer ``Both``, ``Only the theory``, ``Only the application``, or ``Neither`` according to the comment list. 
-Ensure that there is a space character between the question mark at the end of the sentence and the answer. 
+Ensure that there is a space character between the question mark at the end of the original line and the answer. 
+
 For the question under the order number 10, if the target academic manuscript is not a review, answer ``N/A``. 
 Otherwise, answer ``Yes`` or ``No`` according to the comment list. 
-Ensure that there is a space character between the period at the end of the sentence and the answer. 
+Ensure that there is a space character between the period at the end of the original line and the answer. 
 
 Return the string to ``SKILL.md``. 
 
@@ -172,7 +176,7 @@ Return the string to ``SKILL.md``.
 
 ### Frontiers
 
-Initialize the string with the following value in the fence code block. 
+Initialize the string with the following value in the fenced code block. 
 
 ```text
 a. Is the quality of the figures and tables satisfactory? 
@@ -189,7 +193,7 @@ Interest to a general audience:
 For Questions a and c, answer ``Yes``, ``No``, or ``Not Applicable`` according to the comment list. 
 For Questions b, d, and e, answer ``Yes`` or ``No`` according to the comment list. 
 For the remaining questions, answer 1, 2, 3, 4, or 5. The higher the value is, the higher the quality is in that aspect. 
-Ensure that there is a space character between the question mark or the colon at the end of the sentence and the answer. 
+Ensure that there is a space character between the question mark or the colon at the end of the original line and the answer. 
 
 If the recommendation is "Reject", initialize the rejection string with the following value in the fence code block. 
 
@@ -202,8 +206,60 @@ Brief notes to authors:
 Regarding ``Reason: ``, select one from ``Fundamental errors``, ``Ethical concerns``, and ``Author attitude`` according to the comment list. 
 Regarding ``Brief notes to reviewers: ``, write a brief note in 30 words to state the core reason why the target academic manuscript should be rejected. 
 Regarding ``Brief notes to authors: ``, write a brief note in 20 words that allows the authors to most significantly improve the quality of their writing. 
-Ensure that there is a space character between the colon at the end of the sentence and the answer. 
+Ensure that there is a space character between the colon at the end of the original line and the answer. 
 
 Otherwise, initialize the rejection string as an empty string. 
 
 Append the rejection string to the string. Return the string to ``SKILL.md``. 
+
+### MDPI
+
+Initialize the string with the following value in the fenced code block. 
+
+```text
+Does the introduction provide sufficient background and include all relevant references? 
+Is the research design appropriate? 
+Are the methods adequately described? 
+Are the results clearly presented? 
+Are the conclusions supported by the results? 
+Are all figures and tables clear and well-presented? 
+Quality of English Language: 
+
+Do you have any potential conflicts of interest with regard to this paper? 
+Did you detect plagiarism? 	
+Did you detect inappropriate self-citations by authors? 	
+Do you have any other ethical concerns about this study? 
+
+Originality/Novelty: 
+Significance of Content: 
+Quality of Presentation: 
+Scientific Soundness: 
+Interest to Readers: 
+Overall Merit: 
+Are the references cited in this manuscript appropriate and relevant to this research? 
+```
+
+For the first 6 questions, answer ``Yes``, ``Can be improved``, ``Must be improved``, or ``Not applicable`` according to the comment list. 
+Ensure that there is a space character between the question mark at the end of the original line and the answer. 
+
+For ``Quality of English Language: ``, answer either of the following two according to the comment list. 
+Ensure that there is a space character between the colon at the end of the original line and the answer. 
+
+- The English could be improved to more clearly express the research. 
+- The English is fine and does not require any improvement. 
+
+If the former is selected, insert ``Comments on the Quality of English Language: `` with an answer only containing printable ASCII characters on a new line right after the ``Quality of English Language: ``. 
+Ensure that there is a space character between the colon at the end of the original line and the answer. 
+
+For the middle four questions, answer ``Yes`` or ``No``. For the first question among the four, the answer is normally ``No``. 
+Ensure that there is a space character between the question mark at the end of the original line and the answer. 
+
+For the first six lines among the last seven lines, answer ``High``, ``Average``, ``Low``, or ``No Answer`` according to the comment list. Normally, ``No Answer`` should not be selected. 
+Ensure that there is a space character between the colon at the end of the original line and the answer. 
+
+Answer ``Yes`` or ``No`` to the last question according to the comment list. 
+Ensure that there is a space character between the question mark at the end of the original line and the answer. 
+If the answer is ``No``, insert ``Comments: `` with an answer only containing printable ASCII characters on a new line immediately after the last question. 
+Ensure that there is a space character between the colon at the end of the original line and the answer. 
+
+Return the string to ``SKILL.md``. 

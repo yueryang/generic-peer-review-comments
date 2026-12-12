@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.22.4+20261212.003000.000000000"
+  version: "4.22.4+20261213.000000.000000000"
 ---
 
 # AI review skill
@@ -10,7 +10,7 @@ metadata:
 This skill guides the executing AI agent on how to generate peer-review comments for target English academic manuscripts. 
 The generation outputs numbered comments, surrounded by an opening and a recommendation, in standard ASCII, based on the general review comments informed by insights drawn from hundreds of formal peer reviews. 
 When the user asks the executing AI agent to help review academic manuscripts, this skill should be invoked automatically. 
-If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, ``TEMPLATES.md``, and ``Comments.docx`` from [https://github.com/yueryang/generic-peer-review-comments](https://github.com/yueryang/generic-peer-review-comments). 
+If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, and ``TEMPLATES.md`` from [https://github.com/yueryang/generic-peer-review-comments](https://github.com/yueryang/generic-peer-review-comments). 
 
 ## 1. Terminology
 
@@ -46,7 +46,7 @@ The academic manuscripts to be **peer-reviewed** by the executing AI agent are d
 
 ### 1.3 Peer-review round
 
-An academic manuscript can be reviewed in one or more rounds until a final decision (e.g., accept or reject) is made. 
+An academic manuscript can be peer-reviewed in one or more rounds until a final decision (e.g., accept or reject) is made. 
 
 - **Absolute peer-review round**: The peer-review round counted from the beginning of the manuscript's peer-review process, regardless of which round the user starts reviewing in. 
 - **Relative peer-review round**: The peer-review round relative to the user, i.e., the current reviewer. If a reviewer starts reviewing an academic manuscript in the second absolute peer-review round, the third absolute peer-review round is the second relative peer-review round for the user. 
@@ -70,9 +70,10 @@ Do **NOT** read the files for identification purposes. Do **NOT** ignore a file 
 
 - If the user already specifies the file-to-manuscript mapping, use that file-to-manuscript mapping. Repeatedly ask the user to confirm or correct the mapping if a file is repeated or ignored. 
 - If the user already indicates that there is only one target academic manuscript, map all the files to the same target academic manuscript. 
-- For the remaining cases, try to infer the file-to-manuscript mapping automatically based solely on files that share the same manuscript ID (e.g., venue + submission ID, submission ID) or the same directory. Do **NOT** guess or make assumptions about which academic manuscript a file belongs to if neither of these two criteria is evident. Before continuing, ask the user to confirm the file-to-manuscript mapping inferred. If it cannot be inferred from the two criteria at all, ask the user to clarify it. Loop this until no ambiguity exists regarding the file-to-manuscript mapping. 
+- For the remaining cases, try to infer the file-to-manuscript mapping automatically based solely on files that share the same academic manuscript ID (e.g., venue + submission ID, submission ID) or the same directory. Do **NOT** guess or make assumptions about which academic manuscript a file belongs to if neither of these two criteria is evident. Before continuing, ask the user to confirm the file-to-manuscript mapping inferred. If it cannot be inferred from the two criteria at all, ask the user to clarify it. Loop this until no ambiguity exists regarding the file-to-manuscript mapping. 
 
-After the file-to-manuscript mapping is determined, remove the in-context set. Print the file-to-manuscript mapping to the chat and continue. 
+After the file-to-manuscript mapping is determined, remove the in-context set. Print ``File-to-manuscript mapping`` in bold and ``: `` directly to the chat. 
+Print the file-to-manuscript mapping to the chat in a fenced code block with the ``json`` language tag. Ensure the fenced code block is on a new line after ``**File-to-manuscript mapping**: ``. 
 
 For each target academic manuscript to be peer-reviewed, initialize an empty comment list and a warning list. 
 Strictly follow the following procedures in this section until moving to the next section or an exception is raised. 
@@ -100,6 +101,11 @@ If any of these conditions are not met, try to find an alternative according to 
   3. Treat the **marked academic manuscript** as the **clean academic manuscript** as well. 
 - Otherwise, raise an exception. 
 
+Determine the title of the target academic manuscript and the academic manuscript type (e.g., research, review, case report, book chapter) based on the **clean academic manuscript** or the submission metadata within it. 
+
+Determine the ID of the target academic manuscript based on the file names, the **clean academic manuscript**, or the submission metadata within it. 
+Use the submission ID instead if the ID of the target academic manuscript cannot be determined, but a submission ID is provided in the three places above. 
+
 Determine which academic venue the target academic manuscript is submitted to from the following traces. 
 
 - The user explicitly indicates the academic venue for this target academic manuscript. Repeatedly ask the user to confirm or correct it until there are no obvious typos. 
@@ -112,6 +118,29 @@ If the academic venue cannot be determined, leave that metadata field blank.
 Otherwise, query the short name of the academic venue on the Internet. Add to the warning list if it fails. 
 If it succeeds and there is a short name, append a space character and the short name surrounded by a pair of parentheses to the value for the academic venue. 
 
+If the academic venue is determined and the target academic manuscript is submitted to a special issue of an academic journal or a workshop of an academic conference, record it as the academic sub-venue. 
+Otherwise, leave the academic sub-venue blank. 
+
+If the academic venue is determined, select one from ``Journal``, ``Journal | Special issue``, ``Conference``, and ``Conference | Workshop`` as the academic venue type. 
+Otherwise, leave the academic venue type blank. 
+
+With the academic venue, query the following databases on the Internet. Initialize an empty list, namely database list. 
+
+- SCIE (if the academic venue is an academic journal): If the academic venue is indexed by the SCIE database, query its JCR quartile (1-4). Append a string composed of "SCIE Q" and its JCR quartile to the database list. 
+- SSCI (if the academic venue is an academic journal): If the academic venue is indexed by the SSCI database, query its JCR quartile (1-4). Append a string composed of "SSCI Q" and its JCR quartile to the database list. 
+- ESCI (if the academic venue is an academic journal): If the academic venue is indexed by the ESCI database, query its JCR quartile (1-4). Append a string composed of "ESCI Q" and its JCR quartile to the database list. 
+- Scopus: If the academic venue is indexed by the Scopus database, append "Scopus" to the database list. 
+- EI: If the academic venue is indexed by the EI database, append "EI" to the database list. 
+- CAS (if the academic venue is an academic journal): If the academic venue is indexed by the CAS database, query its CAS quartile (1-4) and whether it is top. 
+  - If it is top, append a string composed of "CAS Q", its CAS quartile, a space character, and "Top" to the database list. 
+  - Otherwise, append a string composed of "CAS Q" and its CAS quartile to the database list. 
+- CCF: If the academic venue is recommended by CCF, query its CCF quartile. Append a string composed of "CCF", a space character, and its CCF quartile to the database list. 
+- CACR: If the academic venue is recommended by CACR, query its CACR quartile. Append a string composed of "CACR", a space character, and its CACR quartile to the database list. 
+
+If the database list is empty, set the academic venue indexing databases to ``null``. 
+Otherwise, set the academic venue indexing databases to the elements of the database list joined by " | " (a space character, a vertical bar, and a space character). 
+Clear and remove the database list. 
+
 Determine which academic publisher the target academic manuscript will be published in if it is finally accepted from the following traces. 
 
 - The user explicitly indicates the academic publisher for this target academic manuscript. 
@@ -120,9 +149,7 @@ Determine which academic publisher the target academic manuscript will be publis
 
 If the academic publisher cannot be determined, leave that metadata field blank. 
 
-Determine the title of the target academic manuscript and the academic manuscript type (e.g., research, review, case report, book chapter) based on the **clean academic manuscript** or the submission metadata within it. 
-
-Then, infer the absolute peer-review round and the relative peer-review round of the target academic manuscript from the following traces. 
+Then, infer the absolute and relative peer-review rounds of the target academic manuscript from the following traces. 
 
 - The user explicitly indicates the absolute peer-review round and the relative peer-review round for this target academic manuscript. Repeatedly ask the user to correct until both of the two peer-review rounds are natural numbers and the relative peer-review round is not larger than the absolute peer-review round. 
 - If all the files belonging to the target academic manuscript share the same directory, check whether there are any previous rounds of peer review and how many. This can only infer the relative peer-review round. 
@@ -134,33 +161,6 @@ If both the absolute and relative peer-review rounds are not smaller than 2, che
 - If in at least 50% of the cases, the authors' responses were shorter in word count than the corresponding reviewer comments, trigger ``Insufficient care in the revised submission``. 
 - If at least 3 reviewers' comments are majorly altered in the authors' response, trigger ``Point-by-point response altered the reviewers' original wording``. 
 
-With the academic venue, query the following databases on the Internet. 
-
-- SCIE (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the SCIE database, query its JCR quartile (1-4). Add the key "SCIE" with its JCR quartile as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SCIE": false`` to the JSON. 
-- SSCI (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the SSCI database, query its JCR quartile (1-4). Add the key "SSCI" with its JCR quartile as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SSCI": false`` to the JSON. 
-- ESCI (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the ESCI database, query its JCR quartile (1-4). Add the key "ESCI" with its JCR quartile as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"ESCI": false`` to the JSON. 
-- Scopus
-  - If the academic venue is indexed by the Scopus database, add the key-value pair ``"Scopus": true`` to the JSON. 
-  - Otherwise, add the key-value pair ``"Scopus": false`` to the JSON. 
-- EI
-  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI": true`` to the JSON. 
-  - Otherwise, add the key-value pair ``"EI": false`` to the JSON. 
-- CAS (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the CAS database, query its CAS quartile (1-4). Add the key "CAS" with its CAS quartile as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"CAS": false`` to the JSON. 
-- CCF
-  - If the academic venue is recommended by CCF, query its CCF quartile. Add the key "CCF" with its CCF quartile as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CCF": false`` to the JSON. 
-- CACR
-  - If the academic venue is recommended by CACR, query its CACR quartile. Add the key "CACR" with its CACR quartile as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CACR": false`` to the JSON. 
-
 For any of the queries that fail, add the information to the warning list. 
 
 Now, the metadata, normally expressed as an order-preserving JSON instance, of the target academic manuscript is formed. Missing or blank metadata fields should be filled with ``null``. 
@@ -170,20 +170,16 @@ Now, the metadata, normally expressed as an order-preserving JSON instance, of t
 - "Authors' response": A string representing the local absolute path to the authors' response to the user. If responses to every reviewer are separated into different files, only record the one to the user in this field. 
 - "Supplemental materials": A list of strings representing the local absolute paths to the supplemental materials. 
 - "Peer review template": A string representing the local absolute path to the peer review template. 
-- "Academic venue": A string representing the academic venue. 
-- "Academic publisher": A string representing the academic publisher. 
 - "Academic manuscript title": A string representing the title of the target academic manuscript. 
 - "Academic manuscript type": A string representing the academic manuscript type. 
+- "Academic manuscript ID" or "Submission ID": A string representing the ID of the target academic manuscript or the submission ID. Only make this field the submission ID when the ID of the target academic manuscript is unavailable and the submission ID is available. 
+- "Academic venue": A string representing the academic venue. 
+- "Academic sub-venue": A string representing the academic sub-venue, like a special issue in an academic journal or a workshop in an academic conference. 
+- "Academic venue type": A string representing the academic venue type. 
+- "Academic venue indexing databases": A string representing the databases that index the academic venue, as well as the corresponding quartiles if there are. 
+- "Academic publisher": A string representing the academic publisher. 
 - "Absolute peer-review round": An integer representing the absolute peer-review round. 
 - "Relative peer-review round": An integer representing the relative peer-review round. 
-- "SCIE": An integer representing the JCR quartile (1-4) in the SCIE database or the ``false`` boolean value if the academic venue is not in the SCIE database. 
-- "SSCI": An integer representing the JCR quartile (1-4) in the SSCI database or the ``false`` boolean value if the academic venue is not in the SSCI database. 
-- "ESCI": An integer representing the JCR quartile (1-4) in the ESCI database or the ``false`` boolean value if the academic venue is not in the ESCI database. 
-- "Scopus": A boolean value indicating whether the academic venue is indexed by the Scopus database. 
-- "EI": A boolean value indicating whether the academic venue is indexed by the EI database. 
-- "CAS": An integer representing the CAS quartile (1-4) or the ``false`` boolean value if the academic venue is not in the CAS database. 
-- "CCF": A string representing the CCF quartile (i.e., "A", "B", "C") or the ``false`` boolean value. 
-- "CACR": A string representing the CACR quartile (i.e., "A", "B", "C") or the ``false`` boolean value. 
 
 If the local absolute paths share a common parent or grandparent directory, add a key "Directory" before the key "Clean academic manuscript" and use local relative paths instead. 
 If the academic venue is unavailable, remove the keys as well as their values from "SCIE" to "CACR". 
@@ -396,11 +392,16 @@ Normally, for each academic manuscript to be peer-reviewed, two types of deliver
 This section guides the executing AI agent to prepare the two types of deliverables in memory first. 
 Subsequently, print the following directly in the chat by default, or persist them to the specified text file(s) in local storage, as requested by the user. 
 
-1. Print ``Metadata: `` in bold. Print the metadata of the target academic manuscript in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
-2. If an exception is raised, print ``Exception: `` in bold. Print the exception in a fenced code block with the ``text`` language tag. Skip printing the two types of deliverables. 
-3. Print ``Comments to authors`` in bold. Print the string prepared in Section ``4.1 Comments to authors`` in a fenced code block with the ``markdown`` language tag. 
-4. Print ``Comments to editors`` in bold. Print the string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``text`` language tag. 
-5. If there are warnings, print ``Warning: `` or ``Warnings: `` in bold. Print the warnings in a fenced code block with the ``text`` language tag. 
+1. If any of the following items for the target academic manuscript will be printed to the chat, print a thematic break on a stand-alone line to the chat. 
+2. Print ``Metadata`` in bold and ``: `` in a stand-alone line. Print the metadata of the target academic manuscript in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
+3. If an exception is raised, print ``Exception`` in bold and ``: `` in a stand-alone line. Print the exception in a fenced code block with the ``text`` language tag. Skip printing the two types of deliverables. 
+4. Print ``Comments to authors`` in bold and ``: `` in a stand-alone line. Print the final string prepared in Section ``4.1 Comments to authors`` in a fenced code block with the ``markdown`` language tag. 
+5. Print ``Comments to editors`` in bold and ``: `` in a stand-alone line. Print the final string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``text`` language tag. 
+6. If there are warnings, print ``Warning`` or ``Warnings`` in bold and ``: `` in a stand-alone line. Print the warnings in a fenced code block with the ``text`` language tag. 
+
+If the user asks the executing AI agent to persist to a DOCX or DOC document, use the automation to fill in related information by operating Office or WPS. 
+**NEVER** write to a DOCX or DOC document using the internal method of the executing AI agent or by other means from other software. 
+If the DOCX or DOC document is to be created or is empty, use "Times New Roman" and 10.5 globally in the document. 
 
 Strictly reject posting the two types of deliverables to the Internet or helping the user submit peer reviews in any online system. 
 
@@ -467,8 +468,12 @@ Now, the string is the final string for this subsection.
 If a template file is provided in the metadata, extract the questions asked by the editors by excluding the forms asking for numbered comments and reviewer information in that template file. 
 Answer the questions asked by the editors according to the comment list and the recommendation. The final string for this subsection is the answer. 
 
-Otherwise, check whether the academic venue or publisher is in ``TEMPLATES.md``. If yes, follow the corresponding guideline with the comment list and the recommendation passed to form the string. 
-If ``TEMPLATES.md``returns a string, this string is the final string for this subsection. 
+Otherwise, check whether the academic venue or publisher is in ``TEMPLATES.md`` by indexing the nested bullet list before the version of ``TEMPLATES.md``. 
+
+- If yes, follow the corresponding guideline with the comment list and the recommendation passed to form the string. 
+  - If ``TEMPLATES.md``returns a string, this string is the final string for this subsection. 
+  - Otherwise, treat ``TEMPLATES.md``as returning ``null``. 
+- Otherwise, treat ``TEMPLATES.md``as returning ``null``. 
 
 For any reason the ``TEMPLATES.md``returns ``null`` here, initialize the string as the content under ``Review completed`` in ``README.md``. 
 If the recommendation is "Reject", remove the line that expresses willingness to review the future versions of the target academic manuscript. 

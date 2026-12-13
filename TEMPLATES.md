@@ -14,8 +14,9 @@ Otherwise, return ``null`` to ``SKILL.md``.
 - Academic publishers
   - Frontiers
   - MDPI
+  - Springer
 
-The current version is "3.2.0+20261212.013000.000000000". 
+The current version is "3.2.0+20261214.000000.000000000". 
 
 ## A. Academic journals
 
@@ -198,13 +199,19 @@ Ensure that there is a space character between the question mark or the colon at
 If the recommendation is "Reject", initialize the rejection string with the following value in the fence code block. 
 
 ```text
-Reason: 
-Brief notes to reviewers: 
+Reason for recommending rejection: 
+Brief notes to editors: 
 Brief notes to authors: 
 ```
 
-Regarding ``Reason: ``, select one from ``Fundamental errors``, ``Ethical concerns``, and ``Author attitude`` according to the comment list. 
-Regarding ``Brief notes to reviewers: ``, write a brief note in 30 words to state the core reason why the target academic manuscript should be rejected. 
+Regarding ``Reason: ``, select one from the following according to the comment list. If ``Other`` is selected, no need to provide statements for ``Other``. Ensure that there is a space character after the period at the end of the sentence. 
+
+- The manuscript contains fundamental errors that cannot be rectified through author revisions. 
+- There are serious concerns about ethical issues in the manuscript that cannot be rectified through author revisions. 
+- The authors are unwilling or unable to address my concerns sufficiently to make this manuscript suitable for publication. 
+- Other. 
+
+Regarding ``Brief notes to editors: ``, write a brief note in 30 words to state the core reason why the target academic manuscript should be rejected. 
 Regarding ``Brief notes to authors: ``, write a brief note in 20 words that allows the authors to most significantly improve the quality of their writing. 
 Ensure that there is a space character between the colon at the end of the original line and the answer. 
 
@@ -261,5 +268,87 @@ Answer ``Yes`` or ``No`` to the last question according to the comment list.
 Ensure that there is a space character between the question mark at the end of the original line and the answer. 
 If the answer is ``No``, insert ``Comments: `` with an answer only containing printable ASCII characters on a new line immediately after the last question. 
 Ensure that there is a space character between the colon at the end of the original line and the answer. 
+
+Return the string to ``SKILL.md``. 
+
+### Springer
+
+Initialize the string. When answer a question, append a stand-alone line containing the question and the answer to the string. 
+Ensure that there is a space character between the question mark or the colone at the end of the original line and the answer. 
+
+Select one of the three options to answer the first question. 
+
+```text
+* Is the study design appropriate to answer the research question (including the use of appropriate controls), and are the conclusions supported by the evidence presented? 
+```
+
+- Yes
+- No, but these points can be addressed with revisions
+- No, and there are fundamental issues that cannot be addressed
+
+If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
+
+Select one of the three options to answer the second question. 
+
+```text
+* Are the methods sufficiently described to allow the study to be repeated? 
+```
+
+- Yes
+- No, but these points can be addressed with revisions
+- No, and there are fundamental issues that cannot be addressed
+
+If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
+
+Select one of the four options to answer the third question. 
+
+```text
+* Is the use of statistics and treatment of uncertainties appropriate? 
+```
+
+- Yes
+- No
+- I am not able to assess this
+- No relevant to this manuscript
+
+If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
+
+Select one of the four options to answer the fourth question. 
+
+```text
+* Has guidance been provided on how overstated claims should be rewritten? 
+```
+
+- Yes, I have suggested how the text can be rewritten
+- I have highlighted which claims are inaccurate
+- No, I have not
+- This was not needed
+
+If the answer is not ``Yes, I have suggested how the text can be rewritten``, answer ``Further comments: `` with printable ASCII characters only. 
+
+Select one of the three options to answer the fifth question. 
+
+```text
+* Is the presentation of the work clear? 
+```
+
+- Yes
+- No, it's not suitable for publication unless extensively edited
+- No, it needs some language corrections before being published
+
+If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
+
+Select one of the four options to answer the sixth question. 
+
+```text
+* Are the images in this manuscript (including electrophoretic gels and blots) free from apparent manipulation? 
+```
+
+- Yes
+- No
+- Not applicable
+- I am not able to assess this
+
+If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
 
 Return the string to ``SKILL.md``. 

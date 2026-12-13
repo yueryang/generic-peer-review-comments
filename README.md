@@ -2,7 +2,7 @@
 
 本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用学术论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
 
-当前版本为 "4.33.112+20261211.230000.000000000"。
+当前版本为 "4.33.112+20261214.000000.000000000"。
 
 ## 1. 使用指南 / Instructions
 
@@ -49,7 +49,7 @@ All the text shares the same font size in this academic manuscript, which makes 
 
 ### 分号后未接小写字母 / Letter after a semicolon is not lowercase
 
-The paper uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic papers, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase. 
+This academic manuscript uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic manuscripts, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase. 
 
 ### 多段落排版不正确 / Incorrect multi-paragraph formatting
 
@@ -109,7 +109,7 @@ There are unrecognized characters in this academic manuscript. Please double-che
 
 ### 曲引号前后引号使用不正确 / Incorrect use of opening and closing curly quotation marks
 
-The paper uses curved quotation marks. However, the opening and closing quotation marks are not written correctly. Please use the correct directional quotation marks to express the opening and closing quotation marks. 
+This academic manuscript uses curved quotation marks. However, the opening and closing quotation marks are not written correctly. Please use the correct directional quotation marks to express the opening and closing quotation marks. 
 
 ### 标点符号后面未加空格 / Missing space after punctuation
 
@@ -369,7 +369,7 @@ Writing limitations more than conclusions will make reviewers feel that the shor
 
 #### 结论没有展望 / Conclusion lacks future work
 
-The paper should strive for objectivity. The authors should consider analyzing the limitations of this academic manuscript and proposing some possible future research directions based on those limitations at the end of the Conclusion section. 
+This academic manuscript should strive for objectivity. The authors should consider analyzing the limitations of this academic manuscript and proposing some possible future research directions based on those limitations at the end of the Conclusion section. 
 
 ### 3.10 文后各节 / Back matter sections
 
@@ -405,7 +405,7 @@ I appreciate that the authors have made a thorough investigation of the state-of
 
 #### 参考文献列表格式不统一 / Inconsistent reference list formatting
 
-The styles of the references in the reference list are not uniform. Please use only one style (e.g., GB/T, APA, or MPA) throughout the paper. Except for the online resource citations, please keep or remove the links uniformly. 
+The styles of the references in the reference list are not uniform. Please use only one style (e.g., GB/T, APA, or MLA) throughout the paper. Except for the online resource citations, please keep or remove the links uniformly. 
 
 #### 参考文献未正确区分大小写或使用了全大写 / Incorrect capitalization or all-caps text in references
 
@@ -623,7 +623,7 @@ Multimedia elements, like figures, tables, equations, and algorithms, should be 
 
 ##### 多媒体元素未被显式引用 / Multimedia elements are not explicitly referenced
 
-The paper presents some multimedia elements like figures, tables, equations, and algorithms, but some of them are not referenced explicitly by statements in the plain text. The authors need to guarantee that each multimedia element is referenced explicitly by statements in the plain text. 
+This academic manuscript presents some multimedia elements like figures, tables, equations, and algorithms, but some of them are not referenced explicitly by statements in the plain text. The authors need to guarantee that each multimedia element is referenced explicitly by statements in the plain text. 
 
 #### 算法（伪代码） / Algorithms and pseudocode
 

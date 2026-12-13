@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.22.4+20261213.000000.000000000"
+  version: "4.22.4+20261214.000000.000000000"
 ---
 
 # AI review skill
@@ -411,7 +411,7 @@ Initialize an empty string. Sequentially process the following subsubsections in
 
 #### 4.1.1 Opening
 
-If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, append this disclosure to the string. 
+If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, append this disclosure to the string, where the word ``rounds`` should be ``round`` when the absolute peer-review round is exactly 2. 
 
 ```text
 This paper seems to be a revision, but I did not review it in previous rounds. Please forgive me for treating it as a first-round submission for this peer-review round. 
@@ -450,9 +450,9 @@ Then, for each comment in the comment list, append to the string a line separato
 
 #### 4.1.3 Closing
 
-- If the recommendation is "Reject", append two line separators to the string. Then, append ``Overall, I am sorry that I have to reject this academic manuscript. `` to the string. 
-- If the recommendation is "Major Revision", append two line separators to the string. Then, append ``Overall, I recommend "Major Revision". `` to the string. 
-- If the recommendation is "Minor Revision", append two line separators to the string. Then, append ``Overall, I recommend "Minor Revision". `` to the string. 
+- If the recommendation is "Reject", append two line separators to the string. Then, append ``Overall, I am sorry that I have to reject this academic manuscript. `` to the string. Ensure that there is a space character after the period at the end of the sentence. 
+- If the recommendation is "Major Revision", append two line separators to the string. Then, append ``Overall, I recommend "Major Revision". `` to the string. Ensure that there is a space character after the period at the end of the sentence. 
+- If the recommendation is "Minor Revision", append two line separators to the string. Then, append ``Overall, I recommend "Minor Revision". `` to the string. Ensure that there is a space character after the period at the end of the sentence. 
 - If the recommendation is "Accept", do nothing. 
 
 #### 4.1.4 Numbered appendix

@@ -2,7 +2,7 @@
 
 本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用学术论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
 
-当前版本为 "4.33.112+20261214.000000.000000000"。
+当前版本为 "4.33.112+20261216.020000.000000000"。
 
 ## 1. 使用指南 / Instructions
 
@@ -12,7 +12,7 @@
 2. 一些较为优质的待审论文可能不含有本文档中的任一问题；
 3. 对于一些并非通用的特定意见，请根据实际情况进行编写。
 
-为便于检索，本存储库提供了 ``arrangeOrder.py`` 脚本，用于对同一节点下的子节点进行排序。
+为便于检索，本存储库提供了 ``arrange.py`` 脚本，用于对同一节点下的子节点进行排序。
 待排序文件需遵循 GitHub Markdown 规则，以便脚本正确解析其层级关系。
 该脚本仅解析各级标题和围栏代码块，仅将各级标题开头以点连接的数字视为编号，随后应用以下规则进行排序。
 
@@ -24,7 +24,7 @@
 甚至可编写确定性算法代码，针对某一目标学术论文逐条核对本文档中的问题。
 如果某一生成式人工智能智能体在该技能运行期间拒绝审稿，请考虑更换模型，或使用确定性算法代码代替。
 
-此外，本存储库提供了 ``computePaperCount.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
+此外，本存储库提供了 ``tally.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
 
 此处，强烈谴责某些期刊频繁邀约审稿（甚至送审应当在预审阶段打回而未在预审阶段打回的文章）却对审稿人稿件无理由秒拒（Desk-reject）的行为及由此导致的审稿人审稿量为其发文量数倍的现象。
 强烈谴责某些学术出版社向同一审稿人日均送审数篇学术论文的做法以及“审稿数量不达特定要求则秒拒审稿人所投论文”的潜规则。
@@ -64,27 +64,22 @@ Some quotation marks are straight, and some are curved. Please standardize the q
 Please always remember that any bracket (including but not limited to curly brackets, square brackets, parentheses, and equations enclosed by a pair of $) should be treated as a whole and typeset as a single word in the paper. Here are some examples. Hope they can be helpful. 
 
 ```text
-This is an orange(fruit). -> Incorrect
-This is an orange(fruit) . -> Incorrect
-This is an orange(fruit)  . -> Incorrect
 This is an orange (fruit). -> Correct
-This is an orange (fruit) . -> Incorrect
-This is an orange (fruit)  . -> Incorrect
-This is an orange  (fruit). -> Incorrect
-This is an orange  (fruit) . -> Incorrect
-This is an orange  (fruit)  . -> Incorrect
+This is an orange(fruit). -> Incorrect  (missing space)
+This is an orange ( fruit). -> Incorrect (extra space)
+This is an orange (fruit ). -> Incorrect (extra space)
+This is an orange (fruit) . -> Incorrect (extra space)
+This is an orange  (fruit). -> Incorrect (extra space)
 ```
 
 ```text
-This is an orange(color)orange. -> Incorrect
-This is an orange(color) orange. -> Incorrect
-This is an orange(color)  orange. -> Incorrect
-This is an orange (color)orange. -> Incorrect
 This is an orange (color) orange. -> Correct
-This is an orange (color)  orange. -> Incorrect
-This is an orange  (color)orange. -> Incorrect
-This is an orange  (color) orange. -> Incorrect
-This is an orange  (color)  orange. -> Incorrect
+This is an orange(color) orange. -> Incorrect (missing space)
+This is an orange (color)orange. -> Incorrect (missing space)
+This is an orange ( color) orange. -> Incorrect (extra space)
+This is an orange (color ) orange. -> Incorrect (extra space)
+This is an orange  (color) orange. -> Incorrect (extra space)
+This is an orange (color)  orange. -> Incorrect (extra space)
 ```
 
 ### 数值和单位之间没有空格 / Missing space between a number and its unit
@@ -211,7 +206,7 @@ The current paper title contains an interrogative, rhetorical, or hypophora tone
 
 #### 使用了不正规的邮箱 / Use of an informal email address
 
-The current emails used for academic paper submission are informal. Please try to use institute-qualified emails. If it is difficult to use institute-qualified emails (e.g., if an institute-qualified email system often misses emails), a better option would be to use Gmail, where the email address should start with an English letter, and the length of the email address should be appropriate. 
+The current emails used for academic paper submission are informal. Please try to use institute-qualified emails. If it is difficult to use institute-qualified emails (e.g., if an institute-qualified email system often misses emails), a better option would be to use Outlook or Gmail, where the email address should start with an English letter, and the length of the email address should be appropriate. 
 
 #### 双盲同行评审文章暴露姓名单位 / Names and affiliations disclosed in a double-blind peer-review academic manuscript
 

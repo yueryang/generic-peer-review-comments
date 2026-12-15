@@ -16,7 +16,7 @@ Otherwise, return ``null`` to ``SKILL.md``.
   - MDPI
   - Springer
 
-The current version is "3.2.0+20261214.000000.000000000". 
+The current version is "3.4.0+20261216.020000.000000000". 
 
 ## A. Academic journals
 
@@ -139,7 +139,7 @@ Is the paper easy to read, i.e
 * Is it to the point? 
 * Is it grammatically and semantically simple and correct? 
 * Are the figures, graphs, etc., clear, explicit, and properly labeled? 
-* Are the mathematics essential? (Enough detail should be given so that numerical examples can be reproduced exactly, but mathematical proofs should be referenced, rather than spelled out in tedious detail.) 
+* Is the mathematics essential? (Enough detail should be given so that numerical examples can be reproduced exactly, but mathematical proofs should be referenced, rather than spelled out in tedious detail.) 
 * Are the references complete, and relatively easy to obtain? 
 * Is the length appropriate? (Most papers will tend to be between 5 and 8 pages in length, but shorter or longer papers are acceptable if their lengths are appropriate to their contents.) 
 
@@ -162,7 +162,7 @@ Ensure that there is a space character between the colon at the end of the origi
 Except for the questions under the order numbers 6 and 10, for each question, answer ``Yes`` or ``No`` according to the comment list. 
 Ensure that there is a space character between the question mark at the end of the original line and the answer ``Yes`` or ``No``. 
 
-For the question under the order number 6, answer ``Both``, ``Only the theory``, ``Only the application``, or ``Neither`` according to the comment list. 
+For the question under Number 6, answer ``Both``, ``Only the theory``, ``Only the application``, or ``Neither`` according to the comment list. 
 Ensure that there is a space character between the question mark at the end of the original line and the answer. 
 
 For the question under the order number 10, if the target academic manuscript is not a review, answer ``N/A``. 
@@ -273,8 +273,8 @@ Return the string to ``SKILL.md``.
 
 ### Springer
 
-Initialize the string. When answer a question, append a stand-alone line containing the question and the answer to the string. 
-Ensure that there is a space character between the question mark or the colone at the end of the original line and the answer. 
+Initialize the string. When answering a question, append a stand-alone line containing the question and the answer to the string. 
+Ensure that there is a space character between the question mark or the colon at the end of the original line and the answer. 
 
 Select one of the three options to answer the first question. 
 
@@ -309,7 +309,7 @@ Select one of the four options to answer the third question.
 - Yes
 - No
 - I am not able to assess this
-- No relevant to this manuscript
+- Not relevant to this manuscript
 
 If the answer is not ``Yes``, answer ``Further comments: `` with printable ASCII characters only. 
 

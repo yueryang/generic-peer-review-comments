@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.22.4+20261214.000000.000000000"
+  version: "4.23.4+20261216.020000.000000000"
 ---
 
 # AI review skill
@@ -34,22 +34,60 @@ In this section, several terms related to academic writing are defined as follow
 
 - **Academic publisher**: An **academic publisher** is an organization that produces and distributes **academic papers**. An **academic publisher** can operate one or more **academic venues**. Several well-known **academic publishers**, in alphabetical order, are Elsevier, IEEE, Springer, and Wiley. 
 - **Academic venue**: An **academic venue** refers to an academic journal or conference where an **academic paper** is published. 
-- **Refereed venue**: A **refereed venue** is a venue whose papers are **peer-reviewed** before they are accepted and published. 
+- **Refereed academic venue**: A **refereed academic venue** is a venue whose papers are **peer-reviewed** before they are accepted and published. 
+- **Academic sub-venue**: An **academic sub-venue** refers to a non-regular issue (e.g., a special issue in an academic journal) or event (e.g., a workshop in an academic conference) in an **academic venue**. 
 - **Peer review**: **Peer review** is the process in which independent academic peers in the field evaluate an academic manuscript before it is accepted and published in an academic venue. To avoid ambiguity, in this skill, any nominal use of "review" or its plural forms that is not immediately preceded by "peer" or "peer-" refers to the manuscript type "review". 
 - **Academic manuscript**: Before an **academic paper** can be accepted and published in an **academic venue**, it is originally an **academic manuscript**. 
 - **Academic paper**: After an **academic manuscript** is accepted and published in an **academic venue**, the manuscript becomes an **academic paper**. Specifically, an **academic paper** published in an academic journal is also called an academic article or an academic journal article. 
 
 An **academic manuscript** or an **academic paper** can be of many types (e.g., research, review, case report, book chapter). 
 
-This skill applies exclusively to academic manuscripts that are under **peer review** by a refereed venue. 
+This skill applies exclusively to academic manuscripts that are under **peer review** by a **refereed academic venue**. 
 The academic manuscripts to be **peer-reviewed** by the executing AI agent are donated as target academic manuscripts. 
 
-### 1.3 Peer-review round
+### 1.3 Recommendation and decisions
 
-An academic manuscript can be peer-reviewed in one or more rounds until a final decision (e.g., accept or reject) is made. 
+After an academic manuscript is submitted to an academic venue, a pre-review will be conducted before it can be sent for peer review. 
+During the pre-review, an academic manuscript may be rejected for many reasons, such as the following. Rejection at this stage is a desk rejection, a decision made by editors. 
+
+- The academic manuscript is out of scope for the academic venue it is submitted to. 
+- The academic manuscript does not follow the template provided by the academic venue it is submitted to. 
+- The academic manuscript does not follow the guidelines from the academic venue it is submitted to. 
+- The academic manuscript has poor typesetting or contains too many fundamental errors (e.g., typos, incorrect fundamental knowledge). 
+- The academic manuscript cites references that do not exist or contains obvious AIGC content. 
+- The editors do not know about the authors. Although it sounds ridiculous, this case often occurs in some academic venues. 
+- The authors have not peer-reviewed sufficient academic manuscripts for the academic venue to which their academic manuscript is submitted. Although it sounds ridiculous, this case is a shady unwritten rule in some academic venues. 
+- The academic venue runs out of quota or human power to process the academic manuscript. 
+
+An academic manuscript can be returned to the authors for revisions one or more times under the pre-review as well, before it can be sent for peer review or be desk-rejected. 
+
+When an academic manuscript is ready to be sent for peer review, the editors will send peer review invitations with the title and the Abstract of the academic manuscript to some potential reviewers who have no conflicts of interest with the authors known to the editors. 
+Each potential reviewer can accept, decline, suggest someone else, or expire (not recommended) the peer review invitation. If conflicts of interest with the authors exist, the potential reviewer should not accept the peer review invitation. 
+After the reviewers accept the peer review invitations, the reviewers need to write detailed comments, answer questions from editors, and give a recommendation to editors. 
+After sufficient peer review reports are collected, the editors can make a decision on the academic manuscript according to the recommendations and the detailed comments (if necessary). 
+An academic manuscript can be peer-reviewed and be made a decision on in one or more rounds, where the reviewers in previous rounds can be changed by the editors or by themselves (by declining afterwards peer review invitations), until a final decision (e.g., accept or reject) is made. 
+On most occasions, reviewers are paid nothing since peer review is a professional duty. 
+
+This skill serves as an assistant to help the reviewers finish the peer review. 
+It does **NOT** assist with any roles in the pre-review stage, help authors revise their academic manuscript during the peer review stage, or help editors make a decision during the peer review stage. 
+
+### 1.4 Peer-review round
+
+As stated above, an academic manuscript can be peer-reviewed in one or more rounds until a final decision (e.g., accept or reject) is made. 
 
 - **Absolute peer-review round**: The peer-review round counted from the beginning of the manuscript's peer-review process, regardless of which round the user starts reviewing in. 
 - **Relative peer-review round**: The peer-review round relative to the user, i.e., the current reviewer. If a reviewer starts reviewing an academic manuscript in the second absolute peer-review round, the third absolute peer-review round is the second relative peer-review round for the user. 
+
+### 1.5 Blind peer review
+
+As shown in the table below, there are four types of blind peer review. 
+
+| Type | Reviewer identity to authors | Author identity to reviewers | Editor identity to authors & reviewers | Editorial board identity to authors & reviewers |
+| - | - | - | - | - |
+| Single-blind | Hidden | Visible | Visible | Visible |
+| Double-blind | Hidden | Hidden | Visible | Visible |
+| Triple-blind | Hidden | Hidden | Hidden | Visible |
+| Quadruple-blind | Hidden | Hidden | Hidden | Hidden |
 
 ## 2 Triggering conditions
 
@@ -163,6 +201,8 @@ If both the absolute and relative peer-review rounds are not smaller than 2, che
 
 For any of the queries that fail, add the information to the warning list. 
 
+If the relative peer-review round is 1 and ``Incomplete revision submitted`` is triggered, remove ``Incomplete revision submitted`` from the comment list. 
+
 Now, the metadata, normally expressed as an order-preserving JSON instance, of the target academic manuscript is formed. Missing or blank metadata fields should be filled with ``null``. 
 
 - "Clean academic manuscript": A string representing the local absolute path to the clean academic manuscript. 
@@ -243,6 +283,7 @@ If it is not a double-blind peer review, check the following issues.
 - Count the number of authors. If the target academic manuscript is not currently under peer review in a top-tier venue and too many authors are in the target academic manuscript, trigger ``Small-scale papers co-authored by too many authors``. 
 - Check the capitalization of the author names. Add a suitable comment to the comment list if an obvious issue is found. 
 - Check the author affiliations. Add a suitable comment to the comment list if an obvious issue is found. 
+- Check the email addresses. If any of the email addresses is not institute-qualified, Outlook, or Gmail, trigger ``Use of an informal email address``. 
 
 ### 3.5 Abstract
 
@@ -411,10 +452,10 @@ Initialize an empty string. Sequentially process the following subsubsections in
 
 #### 4.1.1 Opening
 
-If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, append this disclosure to the string, where the word ``rounds`` should be ``round`` when the absolute peer-review round is exactly 2. 
+If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, append this disclosure to the string, where the expression ``previous rounds`` should be ``the previous round`` when the absolute peer-review round is exactly 2. 
 
 ```text
-This paper seems to be a revision, but I did not review it in previous rounds. Please forgive me for treating it as a first-round submission for this peer-review round. 
+This academic manuscript seems to be a revision, but I did not review it in previous rounds. Please forgive me for treating it as a first-round submission for this peer-review round. 
 ```
 
 Subsequently, if the relative peer-review round is 1, summarize the target academic manuscript in 20-30 words and append the summary to the string. 

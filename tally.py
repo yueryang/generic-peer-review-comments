@@ -1,3 +1,4 @@
+from getpass import getpass
 from re import compile
 EXIT_SUCCESS = 0
 EXIT_FAILURE = 1
@@ -5,34 +6,34 @@ EXIT_SOFTWARE = 70
 EXIT_INTERRUPTED = 130
 
 
-class PaperCountComputing:
+class Tallier:
 	__PrefixPattern = compile("^(-|[1-9][0-9]*[).]) ")
+	__CountPattern = compile("^([0-9]+)(?: *\\(.*\\))?$")
+	def __init__(self:object, lines:tuple|list|set|None = None) -> object:
+		self.__lines = lines
 	@staticmethod
 	def __split(line:str) -> tuple:
 		if isinstance(line, str):
 			sanitizedLine = "".join(character for character in line.strip() if ' ' <= character <= '~')
-			match = PaperCountComputing.__PrefixPattern.match(sanitizedLine)
+			match = Tallier.__PrefixPattern.match(sanitizedLine)
 			prefix, body = ("", sanitizedLine) if match is None else (match.group(0), sanitizedLine[match.end():])
 			lastStarIndex = body.rfind("*")
 			if lastStarIndex >= 1:
-				try:
-					count = int(body[lastStarIndex + 1:].strip())
-					if count >= 0:
-						return (prefix, body[:lastStarIndex].strip(), count)
-					else: # treat the whole body as a venue
-						return (prefix, body.strip(), 1)
-				except ValueError: # treat the whole body as a venue
+				countMatch = Tallier.__CountPattern.match(body[lastStarIndex + 1:].strip())
+				if countMatch is not None:
+					return (prefix, body[:lastStarIndex].strip(), int(countMatch.group(1)))
+				else: # treat the whole body as an academic venue
 					return (prefix, body.strip(), 1)
-			else: # treat the whole body as a venue
+			else: # treat the whole body as an academic venue
 				return (prefix, body.strip(), 1)
 		else:
 			return (None, None, None)
-	@staticmethod
-	def computePaperCount(lines:tuple|list|set) -> tuple:
-		if isinstance(lines, (tuple, list, set)):
+	def tally(self:object, lines:tuple|list|set|None = None) -> tuple:
+		targetLines = self.__lines if lines is None else lines
+		if isinstance(targetLines, (tuple, list, set)):
 			prefixMappings, venueMappings, flag = {}, {}, False
-			for line in lines:
-				prefix, venue, count = PaperCountComputing.__split(line)
+			for line in targetLines:
+				prefix, venue, count = Tallier.__split(line)
 				if isinstance(prefix, str) and isinstance(venue, str) and venue and isinstance(count, int) and count >= 0:
 					if prefix:
 						prefixMappings.setdefault(prefix, 0)
@@ -54,7 +55,7 @@ class PaperCountComputing:
 
 def main() -> int:
 	try:
-		print("Please paste the venues line-by-line here, using \" * \" to connect a venue with the corresponding count. ")
+		print("Please paste the venues line-by-line here, using \" * \" to connect an academic venue with the corresponding count. ")
 		lines = []
 		try:
 			while True:
@@ -65,7 +66,8 @@ def main() -> int:
 					break
 		except KeyboardInterrupt:
 			print()
-		venueMappings, preferredPrefix = PaperCountComputing.computePaperCount(lines)
+		tallier = Tallier(lines)
+		venueMappings, preferredPrefix = tallier.tally()
 		if isinstance(venueMappings, dict):
 			if preferredPrefix:
 				if venueMappings:
@@ -76,26 +78,27 @@ def main() -> int:
 				else:
 					print("All venues are zero-count. ")
 			paperCount, venueCount = sum(venueMappings.values()), len(venueMappings)
-			print("There {0} {1} paper{2} in {3} venue{4}. ".format("is" if 1 == paperCount else "are", paperCount, "" if 1 == paperCount else "s", venueCount, "" if 1 == venueCount else "s"))
+			print("There {0} {1} academic manuscript{2} in {3} academic venue{4}. ".format(
+				"is" if 1 == paperCount else "are", paperCount, "" if 1 == paperCount else "s", venueCount, "" if 1 == venueCount else "s"
+			))
 			exitStatus = EXIT_SUCCESS
 		else:
-			print("Failed to compute the paper count. ")
+			print("Failed to tally the paper count. ")
 			exitStatus = EXIT_FAILURE
 	except KeyboardInterrupt:
 		print()
-		print("The computing process was interrupted by users. ")
+		print("The tallying process was interrupted by users. ")
 		exitStatus = EXIT_INTERRUPTED
 	except BaseException as e:
 		print()
-		print("The computing process was interrupted by {0}. ".format(repr(e)))
+		print("The tallying process was interrupted by {0}. ".format(repr(e)))
 		exitStatus = EXIT_SOFTWARE
 	print("Please press the enter key to exit ({0}). ".format(exitStatus))
 	try:
-		input()
+		getpass("")
 	except:
 		print()
 	return exitStatus
-
 
 
 if "__main__" == __name__:

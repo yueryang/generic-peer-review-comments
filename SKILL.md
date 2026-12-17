@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.23.4+20261216.020000.000000000"
+  version: "4.23.4+20261217.200000.000000000"
 ---
 
 # AI review skill
@@ -162,12 +162,15 @@ Otherwise, leave the academic sub-venue blank.
 If the academic venue is determined, select one from ``Journal``, ``Journal | Special issue``, ``Conference``, and ``Conference | Workshop`` as the academic venue type. 
 Otherwise, leave the academic venue type blank. 
 
-With the academic venue, query the following databases on the Internet. Initialize an empty list, namely database list. 
+Initialize an empty list, namely database list. 
+With the academic venue, query the following databases on the Internet, where the Xinrui database should be treated as the CAS database from 2026 onward. 
 
 - SCIE (if the academic venue is an academic journal): If the academic venue is indexed by the SCIE database, query its JCR quartile (1-4). Append a string composed of "SCIE Q" and its JCR quartile to the database list. 
 - SSCI (if the academic venue is an academic journal): If the academic venue is indexed by the SSCI database, query its JCR quartile (1-4). Append a string composed of "SSCI Q" and its JCR quartile to the database list. 
 - ESCI (if the academic venue is an academic journal): If the academic venue is indexed by the ESCI database, query its JCR quartile (1-4). Append a string composed of "ESCI Q" and its JCR quartile to the database list. 
-- Scopus: If the academic venue is indexed by the Scopus database, append "Scopus" to the database list. 
+- Scopus: If the academic venue is indexed in the Scopus database, append accordingly. 
+  - If the academic venue is an academic journal, query its Scopus quartile (1-4). Append a string composed of "Scopus Q" and its Scopus quartile to the database list. 
+  - If the academic venue is an academic conference, append "Scopus" to the database list. 
 - EI: If the academic venue is indexed by the EI database, append "EI" to the database list. 
 - CAS (if the academic venue is an academic journal): If the academic venue is indexed by the CAS database, query its CAS quartile (1-4) and whether it is top. 
   - If it is top, append a string composed of "CAS Q", its CAS quartile, a space character, and "Top" to the database list. 
@@ -255,7 +258,10 @@ trigger ``No academic writing structures`` and go to Section ``4 Deliverables`` 
 - Each section in Components 5-7 should have an order number at the beginning of its heading. Section numbering starts at 1. Under each section, subsection numbering starts at X.1. Under each subsection, subsubsection numbering starts at X.Y.1. 
   - If the target academic manuscript has these sections and their subsections, but none of their headings contain an order number, trigger ``Section or subsection headings have no ordering``. 
   - If the target academic manuscript has these sections and their subsections, but some of their headings have inconsistent order number formatting, trigger ``Inconsistent order number formatting in section and subsection headings``. 
+  - If the target academic manuscript has these sections and their subsections, but the indentation is not the same across the same heading level, trigger ``Inconsistent indentation of section or subsection headings``. 
 - If one component is interspersed with another or more components, trigger ``Interspersed components``. For mapping purposes, all content belonging to the same component should still be assigned to that component by adjusting the order in order to ensure the order of the components. 
+
+Check whether other issues about the Structure in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.3 Title
 
@@ -320,7 +326,7 @@ If the target academic manuscript comes from the arts but there is only one sect
 
 If the Introduction section is too long due to too much information about the research background, trigger ``Too much research background in the Introduction``. 
 
-Check whether other issues about the Introduction section in the ``README.md`` exist in the target academic manuscript. 
+Check whether other issues about the Introduction in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.8 Body sections
 
@@ -440,7 +446,7 @@ Subsequently, print the following directly in the chat by default, or persist th
 5. Print ``Comments to editors`` in bold and ``: `` in a stand-alone line. Print the final string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``text`` language tag. 
 6. If there are warnings, print ``Warning`` or ``Warnings`` in bold and ``: `` in a stand-alone line. Print the warnings in a fenced code block with the ``text`` language tag. 
 
-If the user asks the executing AI agent to persist to a DOCX or DOC document, use the automation to fill in related information by operating Office or WPS. 
+If the user asks the executing AI agent to persist to a DOCX or DOC document, use COM or the automation to fill in related information by operating Office or WPS. 
 **NEVER** write to a DOCX or DOC document using the internal method of the executing AI agent or by other means from other software. 
 If the DOCX or DOC document is to be created or is empty, use "Times New Roman" and 10.5 globally in the document. 
 
@@ -511,7 +517,7 @@ Answer the questions asked by the editors according to the comment list and the 
 
 Otherwise, check whether the academic venue or publisher is in ``TEMPLATES.md`` by indexing the nested bullet list before the version of ``TEMPLATES.md``. 
 
-- If yes, follow the corresponding guideline with the comment list and the recommendation passed to form the string. 
+- If yes, follow the corresponding guideline with the necessary information (usually the comment list and the recommendation) passed to form the string. 
   - If ``TEMPLATES.md``returns a string, this string is the final string for this subsection. 
   - Otherwise, treat ``TEMPLATES.md``as returning ``null``. 
 - Otherwise, treat ``TEMPLATES.md``as returning ``null``. 

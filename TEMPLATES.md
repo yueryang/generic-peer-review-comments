@@ -10,13 +10,14 @@ Otherwise, return ``null`` to ``SKILL.md``.
 
 - Academic journals
   - Engineering Applications of Artificial Intelligence (EAAI)
+  - Soft Computing (SOCO)
 - Academic conferences
 - Academic publishers
   - Frontiers
   - MDPI
   - Springer
 
-The current version is "3.4.0+20261216.020000.000000000". 
+The current version is "3.5.0+20261217.220000.000000000". 
 
 ## A. Academic journals
 
@@ -171,6 +172,76 @@ Ensure that there is a space character between the period at the end of the orig
 
 Return the string to ``SKILL.md``. 
 
+### Soft Computing (SOCO)
+
+Initialize the string with the following value in the fence code block. 
+
+```text
+Please evaluate the manuscript according to the following criteria:
+
+1. What are the topic and the main results of the academic manuscript? 
+
+[Answer 1]
+
+2. Is the topic within the scope of Soft Computing? 
+
+[Answer 2]
+
+3. Does the article contain sufficient new material to merit publication? 
+
+[Answer 3]
+
+4. Does the paper contain the proper references to existing literature? 
+
+[Answer 4]
+
+5. Are the abstract and the introduction understandable on their own? Do they contain the relevant facts? 
+
+[Answer 5]
+
+6. Is the presentation sufficiently concise and organized? Is the discussion relevant, clearly presented, and concise? 
+
+[Answer 6]
+
+7. Are the proofs correct? 
+
+[Answer 7]
+
+8. Are the experimental methods described clearly and with sufficient detail? 
+
+[Answer 8]
+
+9. Are the authors' conclusions justified by the data? Is the statistical treatment of the data adequate? Are the data understandable? 
+
+[Answer 9]
+
+10. Are there any hidden pitfalls in the experimental design that may have led the authors to erroneous conclusions? 
+
+[Answer 10]
+
+Free comments: 
+
+[Answer 11]
+```
+
+Replace the placeholder ``[Answer 1]`` with a brief summary of the academic manuscript containing only printable ASCII characters. 
+
+Replace the placeholder ``[Answer 11]`` with the content under ``Review completed`` in ``README.md``. 
+If the recommendation is "Reject", remove the line that expresses willingness to review the future versions of the target academic manuscript. 
+If both the absolute and relative peer-review rounds are not smaller than 2, replace ``Thank you for`` with ``Thank you again for``. 
+
+Replace the remaining placeholders according to the comment list by answering each corresponding question in the following form. 
+
+- For a question beginning with "Is", answer ``Yes, it is. `` or ``No, it is not. ``. 
+- For a question beginning with "Does", answer ``Yes, it does. `` or ``No, it does not. ``. 
+- For a question beginning with "Are" and having a plural subject, answer ``Yes, they are. `` or ``No, they are not. ``. 
+- For a question beginning with "Do", answer ``Yes, they do. `` or ``No, they do not. ``. 
+- For a question beginning with "Are there", answer ``Yes, there are. `` or ``No, there are not. ``. 
+
+Only when necessary, and only if neither of those two answers applies, answer with a complete sentence containing only printable ASCII characters. 
+
+Return the string to ``SKILL.md``. 
+
 ## B. Academic conferences
 
 ## C. Academic publishers
@@ -255,7 +326,7 @@ Ensure that there is a space character between the colon at the end of the origi
 - The English could be improved to more clearly express the research. 
 - The English is fine and does not require any improvement. 
 
-If the former is selected, insert ``Comments on the Quality of English Language: `` with an answer only containing printable ASCII characters on a new line right after the ``Quality of English Language: ``. 
+If the former is selected, insert ``Comments on the Quality of English Language: `` with an answer containing only printable ASCII characters on a new line right after the ``Quality of English Language: ``. 
 Ensure that there is a space character between the colon at the end of the original line and the answer. 
 
 For the middle four questions, answer ``Yes`` or ``No``. For the first question among the four, the answer is normally ``No``. 
@@ -266,7 +337,7 @@ Ensure that there is a space character between the colon at the end of the origi
 
 Answer ``Yes`` or ``No`` to the last question according to the comment list. 
 Ensure that there is a space character between the question mark at the end of the original line and the answer. 
-If the answer is ``No``, insert ``Comments: `` with an answer only containing printable ASCII characters on a new line immediately after the last question. 
+If the answer is ``No``, insert ``Comments: `` with an answer containing only printable ASCII characters on a new line immediately after the last question. 
 Ensure that there is a space character between the colon at the end of the original line and the answer. 
 
 Return the string to ``SKILL.md``. 
